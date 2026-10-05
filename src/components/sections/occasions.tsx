@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useReducedMotion } from "framer-motion";
-import { ArrowLeft, ArrowRight, ArrowUpRight, MoveHorizontal } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 
 type Moment = { slug: string; label: string; line: string; detail: string; image: { src: string; alt: string } };
 
@@ -61,17 +61,21 @@ export function OccasionsSection({ moments }: { moments: Moment[] }) {
         </div>
 
         <div className="mb-5 mt-9 flex items-center justify-between gap-4 sm:mt-12">
-          <p className="text-[10px] uppercase tracking-[0.2em] text-noir-champagne sm:text-xs">Scegliete il vostro momento</p>
-          <span className="flex items-center gap-2 text-xs text-noir-muted" aria-hidden="true"><span className="hidden sm:inline">Scorri e lasciati ispirare</span><MoveHorizontal size={20} /></span>
+          <div><p className="text-sm font-medium text-noir-mist">Scegliete il vostro momento</p><p id="occasion-hint" className="mt-1 text-xs leading-5 text-noir-muted"><span className="sm:hidden">Scorri verso sinistra o usa le frecce.</span><span className="hidden sm:inline">Usa le frecce o scorri in orizzontale.</span></p></div>
+          <div className="flex shrink-0 gap-2">
+            <button type="button" aria-label="Occasione precedente" aria-controls="occasion-cards" disabled={active === 0} onClick={() => goTo(active - 1)} className="carousel-arrow"><ArrowLeft size={20} aria-hidden="true" /></button>
+            <button type="button" aria-label="Occasione successiva" aria-controls="occasion-cards" disabled={active === moments.length - 1} onClick={() => goTo(active + 1)} className="carousel-arrow"><ArrowRight size={20} aria-hidden="true" /></button>
+          </div>
         </div>
 
         <div
           id="occasion-cards"
           ref={railRef}
-          className="occasion-rail"
+          className="occasion-rail carousel-rail"
           role="region"
           aria-roledescription="carosello"
           aria-label="Le occasioni Euphoria"
+          aria-describedby="occasion-hint"
           tabIndex={0}
           onScroll={syncActive}
           onKeyDown={(event) => {
@@ -115,10 +119,7 @@ export function OccasionsSection({ moments }: { moments: Moment[] }) {
         <div className="mt-5 flex items-center gap-5 sm:mt-7">
           <span className="min-w-14 text-sm tabular-nums text-noir-champagne" aria-live="polite" aria-atomic="true"><span className="sr-only">Occasione </span>{String(active + 1).padStart(2, "0")}<span className="text-noir-muted"> / {String(moments.length).padStart(2, "0")}</span></span>
           <div className="h-px flex-1 overflow-hidden bg-white/15" aria-hidden="true"><div className="h-full origin-left bg-noir-champagne transition-transform duration-300" style={{ transform: `scaleX(${(active + 1) / moments.length})` }} /></div>
-          <div className="flex gap-2">
-            <button type="button" aria-label="Occasione precedente" aria-controls="occasion-cards" disabled={active === 0} onClick={() => goTo(active - 1)} className="occasion-arrow"><ArrowLeft size={20} aria-hidden="true" /></button>
-            <button type="button" aria-label="Occasione successiva" aria-controls="occasion-cards" disabled={active === moments.length - 1} onClick={() => goTo(active + 1)} className="occasion-arrow"><ArrowRight size={20} aria-hidden="true" /></button>
-          </div>
+
         </div>
       </div>
     </section>

@@ -1,3 +1,4 @@
+import { CarouselControls } from "@/components/ui/carousel-controls";
 import { Box, Check } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { NoirAnchor } from "@/components/ui/noir-anchor";
@@ -48,7 +49,9 @@ export function RomanticPackagesSection() {
           />
         </Reveal>
 
-        <div className="euphoria-snap-rail -mx-5 mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-8 sm:-mx-8 sm:px-8 lg:-mx-12 lg:mt-12 lg:gap-7 lg:px-12">
+        <CarouselControls railId="package-cards" label="Confronta le formule" count={romanticPackages.length} className="mt-10" />
+
+        <div id="package-cards" role="region" aria-label="Confronta le formule" aria-roledescription="carosello" aria-describedby="package-cards-hint" tabIndex={0} className="carousel-rail euphoria-snap-rail -mx-5 mt-4 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-8 sm:-mx-8 sm:px-8 lg:-mx-12 lg:mt-4 lg:gap-7 lg:px-12">
           {romanticPackages.map((pkg, idx) => {
             const Icon = pkg.icon as LucideIcon;
             const text = `Ciao, vorrei informazioni su ${pkg.name}. Date preferite: __/__/__ → __/__/__. Grazie.`;
@@ -58,7 +61,7 @@ export function RomanticPackagesSection() {
               <Reveal
                 key={pkg.slug}
                 delay={0.04 + idx * 0.04}
-                className="min-w-[84vw] snap-center sm:min-w-[56vw] lg:min-w-[30vw]"
+                className="min-w-[84vw] snap-center sm:min-w-[56vw] lg:min-w-0 lg:w-[calc((100%_-_3.5rem)/3)] lg:shrink-0"
               >
                 <article
                   className={`relative flex h-full min-h-[32rem] flex-col overflow-hidden rounded-2xl border p-7 shadow-[0_30px_90px_rgba(0,0,0,.3)] transition-transform duration-500 hover:-translate-y-1 sm:p-9 ${CARD_BORDERS[pkg.slug]} ${CARD_GRADIENTS[pkg.slug]} ${pkg.highlighted ? "lg:scale-[1.03]" : ""}`}

@@ -1,5 +1,6 @@
 "use client";
 
+import { CarouselControls } from "@/components/ui/carousel-controls";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { CheckCircle2, ExternalLink, Globe2, MapPin, Sparkles, Star } from "lucide-react";
@@ -204,7 +205,9 @@ export function GoogleReviewsSection() {
       <div className="noir-container relative">
         <HeaderContent rating={rating} user_ratings_total={user_ratings_total} />
 
-        <div className="mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-6 pl-[max(1.25rem,calc((100vw-1280px)/2+1.25rem))] pr-6 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-5">
+        <CarouselControls railId="review-cards" label="Leggi le recensioni" count={reviews.length} className="mt-10" />
+
+        <div id="review-cards" role="region" aria-label="Leggi le recensioni" aria-roledescription="carosello" aria-describedby="review-cards-hint" tabIndex={0} className="carousel-rail euphoria-snap-rail -mx-5 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-6 sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12 sm:gap-5">
           {reviews.map((r, i) => (
             <ReviewCard
               key={`${r.author_name}-${i}-${r.relative_time_description}`}
@@ -222,7 +225,7 @@ export function GoogleReviewsSection() {
           transition={{ delay: 0.22, duration: 0.55, ease: "easeOut" }}
         >
           <p className="text-sm text-zinc-500 sm:text-[0.95rem]">
-            Scorri per leggerle tutte · {reviews.length} recensioni Google reali, ordinate dalla più recente
+            {reviews.length} recensioni Google reali, ordinate dalla più recente
           </p>
           <NoirAnchor
             href={place_url}

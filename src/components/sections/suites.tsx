@@ -1,5 +1,6 @@
 "use client";
 
+import { CarouselControls } from "@/components/ui/carousel-controls";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Check } from "lucide-react";
@@ -41,10 +42,10 @@ function SuiteScene({ suite }: { suite: (typeof suites)[number] }) {
 
   return (
     <motion.article
-      initial={{ opacity: 0.55, y: 36, scale: 0.96 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      initial={{ opacity: 0.7, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
       whileHover={{ y: -8 }}
-      viewport={{ amount: 0.48 }}
+      viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
       className="suite-duel-scene group relative min-h-[72svh] min-w-[86vw] snap-center overflow-hidden rounded-[2.5rem] border border-fuchsia-100/20 bg-noir-ink shadow-[0_34px_90px_rgba(0,0,0,.45)] sm:min-w-[72vw] lg:min-h-[82svh] lg:min-w-0 lg:basis-1/2 lg:rounded-[3rem] lg:transition-[flex-basis,transform] lg:duration-700 lg:ease-[cubic-bezier(.22,1,.36,1)]"
     >
@@ -119,8 +120,10 @@ export function SuitesSection() {
         </Reveal>
       </div>
 
+      <div className="noir-container"><CarouselControls railId="suite-cards" label="Confronta le suite" count={suites.length} className="mt-10 lg:hidden" /></div>
+
       <Reveal delay={0.06}>
-        <div className="suite-duel euphoria-snap-rail relative mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-10 sm:px-8 lg:mx-auto lg:mt-14 lg:max-w-[1440px] lg:gap-6 lg:overflow-visible lg:px-12">
+        <div id="suite-cards" role="region" aria-label="Confronta le suite" aria-roledescription="carosello" aria-describedby="suite-cards-hint" tabIndex={0} className="suite-duel carousel-rail euphoria-snap-rail relative mt-4 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-10 sm:px-8 lg:mx-auto lg:mt-14 lg:max-w-[1440px] lg:gap-6 lg:overflow-visible lg:px-12">
           {suites.map((suite) => (
             <SuiteScene key={suite.slug} suite={suite} />
           ))}

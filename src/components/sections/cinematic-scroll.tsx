@@ -1,5 +1,6 @@
 "use client";
 
+import { CarouselControls } from "@/components/ui/carousel-controls";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Pause, Play, Sparkles } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -95,7 +96,7 @@ function PlayToggle({ playing, onToggle }: { playing: boolean; onToggle: () => v
       type="button"
       onClick={onToggle}
       aria-label={playing ? "Metti in pausa il video" : "Riproduci il video"}
-      className="inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-white/30 bg-black/35 text-white shadow-[0_12px_36px_rgba(0,0,0,.3)] backdrop-blur-xl transition-colors duration-200 hover:border-fuchsia-200/70 hover:bg-fuchsia-500/25"
+      className="inline-flex motion-reduce:hidden h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-white/30 bg-black/35 text-white shadow-[0_12px_36px_rgba(0,0,0,.3)] backdrop-blur-xl transition-colors duration-200 hover:border-fuchsia-200/70 hover:bg-fuchsia-500/25"
     >
       {playing ? <Pause className="h-4 w-4" /> : <Play className="ml-0.5 h-4 w-4" />}
     </button>
@@ -182,9 +183,7 @@ export function CinematicScrollSection() {
                 Passion o Infinity?
               </h2>
             </div>
-            <div className="shrink-0 pb-1 text-[10px] tracking-[0.24em] text-white/55">
-              {String(active + 1).padStart(2, "0")} / {String(SCENES.length).padStart(2, "0")}
-            </div>
+
           </div>
         </Reveal>
 
@@ -202,9 +201,12 @@ export function CinematicScrollSection() {
           </div>
         </Reveal>
 
+        <CarouselControls railId="video-cards" label="Guarda i video" count={SCENES.length} className="mt-7 lg:hidden" />
+
         <div
+          id="video-cards" role="region" aria-roledescription="carosello" aria-describedby="video-cards-hint" tabIndex={0}
           ref={mobileRailRef}
-          className="euphoria-snap-rail -mx-5 mt-7 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-5 sm:-mx-8 sm:px-8 lg:hidden"
+          className="carousel-rail euphoria-snap-rail -mx-5 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-5 sm:-mx-8 sm:px-8 lg:hidden"
           aria-label="Video delle suite Passion e Infinity"
         >
           {SCENES.map((scene, index) => (
@@ -223,19 +225,17 @@ export function CinematicScrollSection() {
                 <span className="text-[9px] font-semibold uppercase tracking-[0.28em]" style={{ color: scene.accent }}>
                   {scene.chapter} · {scene.suite}
                 </span>
-                {!reduceMotion ? (
-                  <PlayToggle
-                    playing={playing && active === index}
-                    onToggle={() => {
-                      if (active !== index) {
-                        setActive(index);
-                        setPlaying(true);
-                        return;
-                      }
-                      togglePlaying();
-                    }}
-                  />
-                ) : null}
+                <PlayToggle
+                  playing={playing && active === index}
+                  onToggle={() => {
+                    if (active !== index) {
+                      setActive(index);
+                      setPlaying(true);
+                      return;
+                    }
+                    togglePlaying();
+                  }}
+                />
               </div>
 
               <div className="absolute inset-x-0 bottom-0 p-6">
@@ -251,18 +251,6 @@ export function CinematicScrollSection() {
               </div>
             </motion.article>
           ))}
-        </div>
-
-        <div className="flex items-center gap-2 lg:hidden" aria-hidden="true">
-          {SCENES.map((scene, index) => (
-            <span
-              key={scene.chapter}
-              className={`h-1 rounded-full transition-[width,background-color] duration-300 ${
-                active === index ? "w-8 bg-fuchsia-300" : "w-2 bg-white/22"
-              }`}
-            />
-          ))}
-          <span className="ml-auto text-[9px] uppercase tracking-[0.22em] text-white/45">Scorri</span>
         </div>
 
         <div className="mt-20 hidden grid-cols-[minmax(0,1.25fr)_minmax(21rem,.75fr)] gap-16 lg:grid xl:gap-24">
@@ -302,7 +290,7 @@ export function CinematicScrollSection() {
                     <div className="noir-h1 mt-2 max-w-[12ch] text-4xl leading-none text-white">{SCENES[active].title}</div>
                   </motion.div>
                 </AnimatePresence>
-                {!reduceMotion ? <PlayToggle playing={playing} onToggle={togglePlaying} /> : null}
+                <PlayToggle playing={playing} onToggle={togglePlaying} />
               </div>
             </div>
           </div>

@@ -385,3 +385,40 @@ html { scroll-padding-top: 88px; }
 .request-form dd { min-width: 0; overflow-wrap: anywhere; text-align: right; }
 .request-form dt { flex-shrink: 0; }
 .request-form dl > div { gap: 12px; }
+
+/* Consistent, visible navigation for the home page's native carousels. */
+.carousel-controls {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding: 14px 0;
+  border-top: 1px solid rgb(255 255 255 / 0.14);
+}
+.carousel-rail {
+  position: relative;
+  scroll-padding-inline: 20px;
+}
+.carousel-rail > * { scroll-snap-align: start; }
+.carousel-arrow {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgb(244 184 223 / 0.5);
+  background: rgb(244 184 223 / 0.1);
+  color: var(--noir-mist);
+  cursor: pointer;
+  transition: background-color 180ms, border-color 180ms;
+}
+.carousel-arrow:hover:not(:disabled) { background: rgb(244 184 223 / 0.2); border-color: var(--noir-champagne); }
+.carousel-arrow:disabled { opacity: 0.3; cursor: default; }
+.carousel-arrow:focus-visible, .carousel-rail:focus-visible { outline: 2px solid var(--noir-champagne); outline-offset: 4px; }
+@media (min-width: 640px) { .carousel-rail { scroll-padding-inline: 32px; } }
+@media (min-width: 1024px) { .carousel-rail { scroll-padding-inline: 48px; } }
+@media (prefers-reduced-motion: reduce) { .carousel-arrow { transition: none; } }

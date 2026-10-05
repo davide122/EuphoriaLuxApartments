@@ -1,3 +1,4 @@
+import { CarouselControls } from "@/components/ui/carousel-controls";
 import {
   Droplets,
   Flame,
@@ -82,7 +83,9 @@ export function ExperienceSection() {
           />
         </Reveal>
 
-        <div className="euphoria-snap-rail -mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-7 sm:-mx-8 sm:px-8 lg:-mx-12 lg:mt-12 lg:gap-5 lg:px-12">
+        <CarouselControls railId="experience-cards" label="Esplora l’esperienza" count={experiencePillars.length} className="mt-10" />
+
+        <div id="experience-cards" role="region" aria-label="Esplora l’esperienza" aria-roledescription="carosello" aria-describedby="experience-cards-hint" tabIndex={0} className="carousel-rail euphoria-snap-rail -mx-5 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-7 sm:-mx-8 sm:px-8 lg:-mx-12 lg:mt-4 lg:gap-5 lg:px-12">
           {experiencePillars.map((p, idx) => {
             const Icon = ICONS[idx % ICONS.length];
             return (
@@ -115,10 +118,6 @@ export function ExperienceSection() {
               </Reveal>
             );
           })}
-        </div>
-
-        <div className="mt-3 flex items-center gap-3 text-[10px] uppercase tracking-[0.28em] text-noir-mist/65">
-          Trascina per esplorare
         </div>
 
         <Reveal delay={0.18}>
