@@ -55,9 +55,13 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-html,
-body {
+html {
   height: 100%;
+}
+
+body {
+  /* Let long pages grow instead of shrinking and clipping their flex children. */
+  min-height: 100%;
 }
 
 ::selection {
