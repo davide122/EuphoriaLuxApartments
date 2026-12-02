@@ -3,7 +3,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { NoirAnchor } from "@/components/ui/noir-anchor";
 import { noir } from "@/lib/noir";
 
-export function FinalCtaSection() {
+export function FinalCtaSection({ price }: { price?: { amount: number; label: string; unit: string } } = {}) {
   const whatsappHref =
     noir.contacts.whatsapp +
     `?text=${encodeURIComponent(
@@ -56,13 +56,13 @@ export function FinalCtaSection() {
                 className="relative border-t border-white/10 py-10 sm:py-12 lg:col-span-4 lg:border-l lg:border-t-0 lg:py-16 lg:pl-12"
               >
                 <div className="text-[11px] font-medium uppercase tracking-[0.26em] text-noir-mist/55">
-                  Una notte, da
+                  {price?.label ?? "Una notte, da"}
                 </div>
                 <div className="mt-3 flex items-end gap-2">
                   <span className="noir-h1 text-6xl leading-none text-noir-mist sm:text-7xl">
-                    €{noir.startingFrom}
+                    €{price?.amount ?? noir.startingFrom}
                   </span>
-                  <span className="pb-1 text-sm text-noir-mist/55">/ notte</span>
+                  <span className="pb-1 text-sm text-noir-mist/55">/ {price?.unit ?? "notte"}</span>
                 </div>
                 <p className="mt-5 max-w-sm text-sm leading-6 text-noir-muted">
                   Nessun modulo complicato: bastano due date per cominciare.

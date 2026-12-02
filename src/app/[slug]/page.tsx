@@ -187,7 +187,7 @@ export default async function SeoLandingPage({ params }: { params: Promise<{ slu
 
             <Reveal delay={0.14}>
               <div className="editorial-card mx-auto mt-4 flex max-w-4xl flex-wrap gap-x-2 gap-y-2 rounded-2xl px-6 py-5 text-sm text-noir-mist/70 sm:mt-6">
-                <span className="font-medium text-noir-mist/85">Da €{noir.startingFrom}/notte · aperitivo incluso</span>
+                <span className="font-medium text-noir-mist/85">{landing.price ? `${landing.price.label} €${landing.price.amount} / ${landing.price.unit}` : `Da €${noir.startingFrom}/notte`} · aperitivo incluso</span>
                 <span className="mx-2 text-white/25">•</span>
                 Jacuzzi privata
                 <span className="mx-2 text-white/25">•</span>
@@ -264,7 +264,7 @@ export default async function SeoLandingPage({ params }: { params: Promise<{ slu
             </Reveal>
           </div>
         </section>
-        <FinalCtaSection />
+        <FinalCtaSection price={landing.price} />
       </main>
       <FooterSection />
       <StickyCta href={whatsappHref} label="Chiedi le tue date" revealAfter={360} />

@@ -14,6 +14,8 @@ export type SeoLanding = {
   dateModifiedISO?: string;
   suggestedSuite?: "passion" | "infinity";
   relatedBlogSlugs?: string[];
+  /** Prezzo specifico della pagina (es. San Valentino), al posto del "da €150/notte" standard */
+  price?: { amount: number; label: string; unit: string };
   hero: {
     eyebrow: string;
     h1: string;

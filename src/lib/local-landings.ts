@@ -268,20 +268,21 @@ export const CITY_LANDINGS: CityLanding[] = [
 export const SEASONAL_LANDINGS: SeoLanding[] = [
   {
     slug: "san-valentino-agrigento-suite-jacuzzi",
+    price: { amount: 220, label: "San Valentino", unit: "coppia" },
     primaryKeyword: "San Valentino Agrigento suite jacuzzi",
     title: "San Valentino in suite con jacuzzi vicino ad Agrigento",
     metaTitle: "San Valentino 2027 ad Agrigento: suite con jacuzzi | Euphoria",
     metaDescription:
-      "San Valentino 2027 cade di domenica: sabato 13 febbraio è la notte più richiesta. Suite con jacuzzi e sauna private a Porto Empedocle, petali e prosecco.",
+      "San Valentino 2027 in suite con jacuzzi e sauna private a Porto Empedocle: €220 a coppia. Sabato 13 febbraio è la notte più richiesta, prenota ora.",
     ogTitle: "San Valentino 2027: una suite, una jacuzzi, nessun altro",
-    ogDescription: "Due sole suite a Porto Empedocle. Pacchetto Romantic con petali e prosecco.",
+    ogDescription: "Due sole suite a Porto Empedocle. San Valentino in suite: €220 a coppia.",
     dateModifiedISO: UPDATED,
     suggestedSuite: "infinity",
     relatedBlogSlugs: ["anniversario-sorpresa-romantica-jacuzzi", "suite-romantica-sicilia-cosa-conta-davvero"],
     hero: {
       eyebrow: "San Valentino 2027 · 13–14 febbraio",
       h1: "San Valentino in suite con jacuzzi, vicino ad Agrigento.",
-      sub: "Nel 2027 San Valentino cade di domenica, quindi la notte più richiesta sarà sabato 13 febbraio. Le suite sono soltanto due: Passion e Infinity.",
+      sub: "San Valentino in suite costa €220 a coppia. Nel 2027 cade di domenica, quindi la notte più richiesta sarà sabato 13 febbraio. Le suite sono soltanto due: Passion e Infinity.",
       image: passionImg,
     },
     blocks: [
@@ -291,8 +292,8 @@ export const SEASONAL_LANDINGS: SeoLanding[] = [
         bullets: ["Sabato 13 febbraio: la notte più richiesta", "Domenica 14: day use o notte", "Venerdì 12: alternativa con più disponibilità"],
       },
       {
-        title: "Il pacchetto per San Valentino",
-        body: "Euphoria Romantic (€170) comprende una notte, l’allestimento romantico con petali, prosecco premium, un tagliere deluxe e una dedica all’arrivo. Se preferite una formula più semplice, potete aggiungere a qualsiasi soggiorno il pacchetto essenziale da €10, con petali, luci accese e suite climatizzata.",
+        title: "Il prezzo di San Valentino: €220 a coppia",
+        body: "La notte di San Valentino in suite costa €220 a coppia. Jacuzzi e sauna sono private, con l’aperitivo di benvenuto con tagliere e prosecco. Per dediche, fiori o altre sorprese, scriveteci prima dell’arrivo così prepariamo tutto insieme.",
       },
       {
         title: "Una serata intera senza uscire",
@@ -301,7 +302,7 @@ export const SEASONAL_LANDINGS: SeoLanding[] = [
     ],
     faqs: [
       { q: "Che giorno cade San Valentino nel 2027?", a: "Domenica 14 febbraio. La notte più richiesta è sabato 13." },
-      { q: "Cosa include il pacchetto Romantic?", a: "Una notte, allestimento con petali, prosecco premium, tagliere deluxe e dedica personalizzata. €170." },
+      { q: "Quanto costa San Valentino in suite?", a: "€220 a coppia per la notte di San Valentino, con jacuzzi e sauna private e aperitivo di benvenuto con prosecco." },
       { q: "Posso regalarlo a sorpresa?", a: "Sì, con un voucher regalo valido 12 mesi, oppure prenotando voi la data." },
     ],
   },
