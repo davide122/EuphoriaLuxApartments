@@ -2,6 +2,7 @@ import { BriefcaseBusiness, Camera, Gift, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { noir } from "@/lib/noir";
 import { SEO_LANDINGS } from "@/lib/seo-content";
+import { CITY_LANDINGS, SEASONAL_LANDINGS } from "@/lib/local-landings";
 
 export function FooterSection() {
   const whatsappHref =
@@ -58,6 +59,7 @@ export function FooterSection() {
                       { href: "/suites/infinity", label: "Infinity · 77 m²" },
                       { href: "/prenota", label: "Prenota" },
                       { href: "/blog", label: "Guide" },
+                      { href: "/video", label: "Video delle suite" },
                       { href: "/#galleria", label: "Galleria" },
                       { href: "/#faq", label: "FAQ" },
                     ].map((l) => (
@@ -113,6 +115,15 @@ export function FooterSection() {
                     >
                       Dopo il periodo pesante
                     </Link>
+                    {SEASONAL_LANDINGS.map((l) => (
+                      <Link
+                        key={l.slug}
+                        href={`/${l.slug}`}
+                        className="text-noir-mist/75 transition hover:text-noir-mist"
+                      >
+                        {l.hero.eyebrow.split(" · ")[0]}
+                      </Link>
+                    ))}
                     {landingLinks.map((l) => (
                       <Link
                         key={l.href}
@@ -188,6 +199,19 @@ export function FooterSection() {
               </div>
             </div>
           </div>
+
+          <nav aria-label="Arrivate da" className="mt-10 border-t border-white/10 pt-6">
+            <div className="text-xs tracking-[0.26em] uppercase text-noir-mist/55">Arrivate da</div>
+            <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+              {CITY_LANDINGS.map((c) => (
+                <li key={c.slug}>
+                  <Link href={`/${c.slug}`} className="text-noir-mist/75 transition hover:text-noir-mist">
+                    {c.city} <span className="text-noir-mist/45">· {c.driveTime.replace("circa ", "")}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
           <div className="mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-noir-mist/45 sm:flex-row sm:items-center sm:justify-between">
             <div>© {new Date().getFullYear()} {noir.name}. Tutti i diritti riservati.</div>

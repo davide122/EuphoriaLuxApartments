@@ -17,7 +17,8 @@ import { VoucherSection } from "@/components/sections/voucher";
 import { GoogleReviewsSection } from "@/components/sections/google-reviews";
 // import { InstagramSection } from "@/components/sections/instagram"; // feed nascosto per ora — token non attivo
 import { OCCASIONS } from "@/lib/occasions";
-import { noir } from "@/lib/noir";
+import type { Metadata } from "next";
+import { faqNode, graph, jsonLdScript, SITE_LAST_UPDATED, webPageNode } from "@/lib/schema";
 
 const homeFaqs = [
   {
@@ -50,70 +51,23 @@ const homeFaqs = [
   },
 ] as const;
 
-function jsonLdOrganization() {
-  const logoUrl = `${noir.siteUrl}/android-chrome-512x512.png`;
-
-  return {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": `${noir.siteUrl}#org`,
-    name: `${noir.name} Luxury Suite`,
-    url: noir.siteUrl,
-    logo: { "@type": "ImageObject", url: logoUrl },
-    email: noir.contacts.email,
-    telephone: noir.contacts.phone,
-  };
-}
-
-function jsonLdFaqPage(args: { pageUrl: string; faqs: Array<{ q: string; a: string }> }) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "@id": `${args.pageUrl}#faq`,
-    mainEntity: args.faqs.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  };
-}
+export const metadata: Metadata = {
+  title: { absolute: "Suite con jacuzzi e sauna private a Porto Empedocle | Euphoria" },
+  alternates: { canonical: "/" },
+};
 
 function jsonLdHome() {
-  return [
-    jsonLdOrganization(),
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      name: `${noir.name} Luxury Suite`,
-      url: noir.siteUrl,
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "LodgingBusiness",
-      "@id": `${noir.siteUrl}#business`,
-      name: `${noir.name} Luxury Suite`,
-      url: noir.siteUrl,
-      priceRange: `€${noir.startingFrom}+`,
-      telephone: noir.contacts.phone,
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: noir.location,
-        addressRegion: "Sicilia",
-        addressCountry: "IT",
-      },
-      amenityFeature: [
-        { "@type": "LocationFeatureSpecification", name: "Jacuzzi privata", value: true },
-        { "@type": "LocationFeatureSpecification", name: "Sauna interna", value: true },
-        { "@type": "LocationFeatureSpecification", name: "Cucina completa con forno", value: true },
-        { "@type": "LocationFeatureSpecification", name: "Wi‑Fi", value: true },
-        { "@type": "LocationFeatureSpecification", name: "Aria condizionata", value: true },
-        { "@type": "LocationFeatureSpecification", name: "Check-in con tastierino", value: true },
-        { "@type": "LocationFeatureSpecification", name: "Aperitivo di benvenuto incluso", value: true },
-      ],
-      isPartOf: { "@id": `${noir.siteUrl}#org` },
-    },
-    jsonLdFaqPage({ pageUrl: noir.siteUrl, faqs: [...homeFaqs] }),
-  ];
+  return graph(
+    webPageNode({
+      path: "/",
+      name: "Euphoria Luxury Suite — Suite con SPA privata a Porto Empedocle",
+      description:
+        "Due suite romantiche con jacuzzi e sauna private a Porto Empedocle, vicino Agrigento. Self check-in, cucina, aperitivo con prosecco. Da 150€ a coppia.",
+      image: "/euphoria-suite-spa-privata-porto-empedocle.jpg",
+      dateModified: SITE_LAST_UPDATED,
+    }),
+    faqNode("/", homeFaqs),
+  );
 }
 
 export default function Home() {
@@ -124,7 +78,7 @@ export default function Home() {
         <AmbientOrchestrator />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdHome()) }}
+          dangerouslySetInnerHTML={jsonLdScript(jsonLdHome())}
         />
         <HeroSection />
         <OccasionsSection moments={OCCASIONS.map(({ slug, label, line, detail, hero }) => ({ slug, label, line, detail, image: hero.image }))} />

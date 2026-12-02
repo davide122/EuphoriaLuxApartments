@@ -24,6 +24,7 @@ import { NoirLink } from "@/components/ui/noir-link";
 import { Breadcrumbs, breadcrumbJsonLd } from "@/components/ui/breadcrumbs";
 import { noir, suites } from "@/lib/noir";
 import { openGraphImage, socialImages } from "@/lib/social";
+import { graph, ids, jsonLdScript, webPageNode } from "@/lib/schema";
 
 const BY_SLUG: Record<string, (typeof suites)[number]> = Object.fromEntries(
   suites.map((s) => [s.slug, s])
@@ -44,7 +45,7 @@ export async function generateMetadata({
   const suite = BY_SLUG[slug];
   if (!suite) return { robots: { index: false, follow: false } };
 
-  const title = `${suite.name} — Suite con jacuzzi privata e sauna | ${noir.name}`;
+  const title = `Suite ${suite.name} ${suite.size} con jacuzzi e sauna private | ${noir.name}`;
   const description = `${suite.name}: ${suite.tagline} Jacuzzi e sauna private, cucina completa e aperitivo di benvenuto incluso. Da €${noir.startingFrom} a notte.`;
   const socialImage = suite.slug === "infinity" ? socialImages.infinity : socialImages.passion;
 
@@ -70,69 +71,6 @@ export async function generateMetadata({
   };
 }
 
-function jsonLdOrganization() {
-  const logoUrl = `${noir.siteUrl}/android-chrome-512x512.png`;
-
-  return {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": `${noir.siteUrl}#org`,
-    name: `${noir.name} Luxury Suite`,
-    url: noir.siteUrl,
-    logo: { "@type": "ImageObject", url: logoUrl },
-    email: noir.contacts.email,
-    telephone: noir.contacts.phone,
-  };
-}
-
-function jsonLdForSuite(args: { url: string; imageUrl: string; suiteName: string }) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "LodgingBusiness",
-    "@id": `${args.url}#business`,
-    name: `${noir.name} — ${args.suiteName}`,
-    url: args.url,
-    image: [args.imageUrl],
-    priceRange: `€${noir.startingFrom}+`,
-    telephone: noir.contacts.phone,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: noir.location,
-      addressRegion: "Sicilia",
-      addressCountry: "IT",
-    },
-    amenityFeature: [
-      { "@type": "LocationFeatureSpecification", name: "Jacuzzi privata", value: true },
-      { "@type": "LocationFeatureSpecification", name: "Sauna interna", value: true },
-      { "@type": "LocationFeatureSpecification", name: "Cucina completa con forno", value: true },
-      { "@type": "LocationFeatureSpecification", name: "Wi‑Fi", value: true },
-      { "@type": "LocationFeatureSpecification", name: "Aria condizionata", value: true },
-      { "@type": "LocationFeatureSpecification", name: "Aperitivo di benvenuto incluso", value: true },
-    ],
-    makesOffer: {
-      "@type": "Offer",
-      priceCurrency: "EUR",
-      price: noir.startingFrom,
-      url: args.url,
-      availability: "https://schema.org/InStock",
-    },
-    isPartOf: { "@id": `${noir.siteUrl}#org` },
-  };
-}
-
-function jsonLdFaqPage(args: { pageUrl: string; faqs: Array<{ q: string; a: string }> }) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "@id": `${args.pageUrl}#faq`,
-    mainEntity: args.faqs.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  };
-}
-
 const FRAMES: Record<
   string,
   Array<{ label: string; src: string; shape: "wide" | "tall" }>
@@ -143,9 +81,9 @@ const FRAMES: Record<
     { label: "Jacuzzi privata", src: "/passion-jacuzzi.jpg", shape: "wide" },
     { label: "Il risveglio in Passion", src: "/passion-morning-1.jpg", shape: "tall" },
     { label: "Una prospettiva più intima", src: "/passion-morning-2.jpg", shape: "tall" },
-    { label: "L’atmosfera della notte", src: "/passion/WhatsApp Image 2026-08-16 at 21.29.22.jpeg", shape: "tall" },
-    { label: "Il benessere, a pochi passi dal letto", src: "/passion/WhatsApp Image 2026-08-16 at 21.29.22 (1).jpeg", shape: "tall" },
-    { label: "Luci soffuse e privacy", src: "/passion/WhatsApp Image 2026-08-16 at 21.29.23.jpeg", shape: "tall" },
+    { label: "L’atmosfera della notte", src: "/passion/suite-passion-jacuzzi-sauna-porto-empedocle-1.jpg", shape: "tall" },
+    { label: "Il benessere, a pochi passi dal letto", src: "/passion/suite-passion-jacuzzi-sauna-porto-empedocle-2.jpg", shape: "tall" },
+    { label: "Luci soffuse e privacy", src: "/passion/suite-passion-jacuzzi-sauna-porto-empedocle-3.jpg", shape: "tall" },
   ],
   infinity: [
     { label: "Il living immerso nelle proiezioni", src: "/infinity-salotto.jpg", shape: "tall" },
@@ -153,13 +91,13 @@ const FRAMES: Record<
     { label: "Jacuzzi privata e doccia", src: "/infinity-jacuzzi-doccia-vista.jpg", shape: "tall" },
     { label: "La zona notte", src: "/infinity-letto.jpg", shape: "tall" },
     { label: "La jacuzzi sotto una luce diversa", src: "/infinity-jacuzzi.jpg", shape: "tall" },
-    { label: "Infinity in tutta la sua ampiezza", src: "/infinity/WhatsApp Image 2026-08-16 at 21.29.16.jpeg", shape: "wide" },
-    { label: "Una suite che cambia atmosfera", src: "/infinity/WhatsApp Image 2026-08-16 at 21.29.16 (1).jpeg", shape: "wide" },
-    { label: "Lo spazio wellness", src: "/infinity/WhatsApp Image 2026-08-16 at 21.29.23 (1).jpeg", shape: "tall" },
-    { label: "Dettagli della zona giorno", src: "/infinity/WhatsApp Image 2026-08-16 at 21.29.15.jpeg", shape: "wide" },
-    { label: "Luce, acqua, silenzio", src: "/infinity/WhatsApp Image 2026-08-16 at 21.29.16 (2).jpeg", shape: "wide" },
-    { label: "Un’altra prospettiva sulla suite", src: "/infinity/WhatsApp Image 2026-08-16 at 21.29.23 (2).jpeg", shape: "tall" },
-    { label: "La notte dentro Infinity", src: "/infinity/WhatsApp Image 2026-08-16 at 21.29.16 (4).jpeg", shape: "wide" },
+    { label: "Infinity in tutta la sua ampiezza", src: "/infinity/suite-infinity-jacuzzi-sauna-porto-empedocle-2.jpg", shape: "wide" },
+    { label: "Una suite che cambia atmosfera", src: "/infinity/suite-infinity-jacuzzi-sauna-porto-empedocle-3.jpg", shape: "wide" },
+    { label: "Lo spazio wellness", src: "/infinity/suite-infinity-jacuzzi-sauna-porto-empedocle-6.jpg", shape: "tall" },
+    { label: "Dettagli della zona giorno", src: "/infinity/suite-infinity-jacuzzi-sauna-porto-empedocle-1.jpg", shape: "wide" },
+    { label: "Luce, acqua, silenzio", src: "/infinity/suite-infinity-jacuzzi-sauna-porto-empedocle-4.jpg", shape: "wide" },
+    { label: "Un’altra prospettiva sulla suite", src: "/infinity/suite-infinity-jacuzzi-sauna-porto-empedocle-7.jpg", shape: "tall" },
+    { label: "La notte dentro Infinity", src: "/infinity/suite-infinity-jacuzzi-sauna-porto-empedocle-5.jpg", shape: "wide" },
   ],
 };
 
@@ -306,7 +244,6 @@ export default async function SuiteDetailPage({
   const visual = SUITE_VISUALS[slug];
   const gallery = FRAMES[slug] ?? [];
   const pageUrl = `${noir.siteUrl}/suites/${suite.slug}`;
-  const imageUrl = `${noir.siteUrl}${suite.cover}`;
   const crumbs = [
     { href: "/", label: "Home" },
     { href: "/suites", label: "Suites" },
@@ -318,11 +255,6 @@ export default async function SuiteDetailPage({
     `?text=${encodeURIComponent(
       `Ciao, vorrei verificare disponibilità per ${suite.name}. Date: __/__/__ → __/__/__. Siamo in __. Grazie.`
     )}`;
-  const suiteFaqs = [
-    { q: "Smart check-in/out", a: noir.smartAccess, Icon: DoorClosed },
-    { q: "Privacy", a: "Zero spazi condivisi. Solo voi.", Icon: Shield },
-    { q: "Comfort", a: "Cucina completa + forno, Wi‑Fi, condizionatori.", Icon: ChefHat },
-  ] as const;
 
   return (
     <div className="relative flex min-h-[100svh] flex-col bg-[#060309]">
@@ -331,12 +263,15 @@ export default async function SuiteDetailPage({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify([
-              jsonLdOrganization(),
-              jsonLdForSuite({ url: pageUrl, imageUrl, suiteName: suite.name }),
-              jsonLdFaqPage({ pageUrl, faqs: suiteFaqs.map(({ q, a }) => ({ q, a })) }),
-              breadcrumbJsonLd({ baseUrl: noir.siteUrl, items: crumbs }),
-            ]),
+            __html: jsonLdScript(
+              graph(
+                {
+                  ...webPageNode({ path: `/suites/${suite.slug}`, name: `Suite ${suite.name} con jacuzzi e sauna private`, description: `${suite.tagline} ${suite.forWho}`, image: visual?.hero ?? suite.cover, type: "ItemPage", breadcrumbId: `${pageUrl}#breadcrumb` }),
+                  mainEntity: { "@id": ids.suite(suite.slug) },
+                },
+                { ...breadcrumbJsonLd({ baseUrl: noir.siteUrl, items: crumbs }), "@context": undefined, "@id": `${pageUrl}#breadcrumb` },
+              )
+            ).__html,
           }}
         />
         <section
@@ -363,8 +298,13 @@ export default async function SuiteDetailPage({
                     <span>{visual.size}</span>
                     <span>Da €{noir.startingFrom} / notte</span>
                   </div>
-                  <h1 className="noir-h1 mt-6 text-[clamp(4.5rem,14vw,11rem)] leading-[0.78] tracking-[-0.055em] text-white">
-                    {suite.name}
+                  <h1 className="mt-6 text-white">
+                    <span className="block text-xs font-medium uppercase tracking-[0.28em] text-[#f4b8df] sm:text-sm">
+                      Suite con jacuzzi e sauna private · Porto Empedocle
+                    </span>
+                    <span className="noir-h1 mt-4 block text-[clamp(4.5rem,14vw,11rem)] leading-[0.78] tracking-[-0.055em]">
+                      {suite.name}
+                    </span>
                   </h1>
                   <p className="noir-h1 mt-8 text-3xl leading-tight text-white sm:text-5xl">
                     {visual.statement}

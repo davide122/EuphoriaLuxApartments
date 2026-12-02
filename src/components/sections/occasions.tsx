@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { useRailNudge } from "@/components/ui/carousel-controls";
 
 type Moment = { slug: string; label: string; line: string; detail: string; image: { src: string; alt: string } };
 
@@ -13,6 +14,7 @@ export function OccasionsSection({ moments }: { moments: Moment[] }) {
   const railRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<Array<HTMLElement | null>>([]);
   const reduced = useReducedMotion();
+  useRailNudge("occasion-cards");
 
   const cardLeft = useCallback((index: number) => {
     const rail = railRef.current;

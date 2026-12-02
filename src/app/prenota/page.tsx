@@ -10,7 +10,8 @@ export const metadata: Metadata = {
   description:
     "Seleziona le date e verifica disponibilità. Prenotazione diretta via WhatsApp per Passion e Infinity a Porto Empedocle: jacuzzi privata e sauna interna.",
   alternates: { canonical: "/prenota" },
-  robots: { index: false, follow: false },
+  // noindex (pagina funzionale) ma follow: i link interni passano comunque valore
+  robots: { index: false, follow: true },
 };
 
 export default async function PrenotaPage({

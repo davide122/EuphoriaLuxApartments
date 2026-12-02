@@ -15,12 +15,12 @@ import { NoirAnchor } from "@/components/ui/noir-anchor";
 
 const ICONS = [Droplets, Flame, Sparkles, Heart, Gem, MoonStar] as const;
 const VISUALS = [
-  "/passion/WhatsApp Image 2026-08-16 at 21.29.22 (1).jpeg",
-  "/passion/WhatsApp Image 2026-08-16 at 21.29.22.jpeg",
-  "/873928200.jpg",
-  "/images (1).jpeg",
-  "/passion/WhatsApp Image 2026-08-16 at 21.29.23.jpeg",
-  "/infinity/WhatsApp Image 2026-08-16 at 21.29.16 (4).jpeg",
+  "/passion/suite-passion-jacuzzi-sauna-porto-empedocle-2.jpg",
+  "/passion/suite-passion-jacuzzi-sauna-porto-empedocle-1.jpg",
+  "/euphoria-suite-spa-privata-agrigento.jpg",
+  "/euphoria-suite-jacuzzi-privata-sicilia.jpeg",
+  "/passion/suite-passion-jacuzzi-sauna-porto-empedocle-3.jpg",
+  "/infinity/suite-infinity-jacuzzi-sauna-porto-empedocle-5.jpg",
 ] as const;
 
 const experiencePillars = [

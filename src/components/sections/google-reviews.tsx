@@ -59,8 +59,8 @@ function ReviewCard({
 }) {
   return (
     <motion.article
-      initial={{ opacity: 0, y: 26 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
+      initial={{ y: 26 }}
+      animate={inView ? { y: 0 } : {}}
       transition={{
         delay: 0.02 * Math.min(index, 14),
         duration: 0.55,
@@ -220,8 +220,8 @@ export function GoogleReviewsSection() {
 
         <motion.div
           className="mt-6 flex flex-col items-center justify-between gap-4 sm:flex-row"
-          initial={{ opacity: 0, y: 14 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+          initial={{ y: 14 }}
+          animate={inView ? { y: 0 } : {}}
           transition={{ delay: 0.22, duration: 0.55, ease: "easeOut" }}
         >
           <p className="text-sm text-zinc-500 sm:text-[0.95rem]">

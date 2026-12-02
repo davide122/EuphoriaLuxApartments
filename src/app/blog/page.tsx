@@ -32,7 +32,7 @@ function jsonLdBlogIndex() {
 }
 
 export const metadata: Metadata = {
-  title: `Guide & Idee — ${noir.name}`,
+  title: `Guide su spa privata e weekend romantici ad Agrigento | ${noir.name}`,
   description:
     "Guide concrete per coppie: weekend romantici, suite con jacuzzi privata e sauna, e consigli pratici per prenotare in modo diretto.",
   alternates: { canonical: "/blog" },

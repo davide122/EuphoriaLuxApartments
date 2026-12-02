@@ -2,8 +2,8 @@ import type { SeoLanding } from "@/lib/seo-content";
 import { LANDING_COVERS } from "@/lib/landing-covers";
 
 type Occasion = SeoLanding & { label: string; line: string; detail: string };
-const passion = { src: "/passion/WhatsApp Image 2026-08-16 at 21.29.22.jpeg", alt: "Passion: letto, luci soffuse e jacuzzi nella suite Euphoria" };
-const infinity = { src: "/infinity/WhatsApp Image 2026-08-16 at 21.29.16 (1).jpeg", alt: "Infinity: ambienti e illuminazione della suite Euphoria a Porto Empedocle" };
+const passion = { src: "/passion/suite-passion-jacuzzi-sauna-porto-empedocle-1.jpg", alt: "Passion: letto, luci soffuse e jacuzzi nella suite Euphoria" };
+const infinity = { src: "/infinity/suite-infinity-jacuzzi-sauna-porto-empedocle-3.jpg", alt: "Infinity: ambienti e illuminazione della suite Euphoria a Porto Empedocle" };
 
 export const OCCASIONS: Occasion[] = ([
   {

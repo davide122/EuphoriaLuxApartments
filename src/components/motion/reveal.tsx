@@ -1,7 +1,30 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { type ReactNode } from "react";
+import { type CSSProperties, type ReactNode, useEffect, useRef } from "react";
+
+/**
+ * Reveal "progressive enhancement":
+ * - nell'HTML il contenuto è SEMPRE visibile (Google, LCP, utenti senza JS)
+ * - lo script inline in <head> aggiunge `js-reveal` a <html>: solo allora gli elementi
+ *   non ancora visti partono nascosti e appaiono quando entrano nello schermo.
+ * Un solo IntersectionObserver condiviso per tutta la pagina.
+ */
+let sharedObserver: IntersectionObserver | null = null;
+function observer() {
+  if (sharedObserver || typeof IntersectionObserver === "undefined") return sharedObserver;
+  (window as Window & { __revealReady?: boolean }).__revealReady = true;
+  sharedObserver = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("is-in");
+        sharedObserver?.unobserve(entry.target);
+      }
+    },
+    { rootMargin: "0px 0px -12% 0px" }
+  );
+  return sharedObserver;
+}
 
 export function Reveal({
   children,
@@ -12,19 +35,27 @@ export function Reveal({
   delay?: number;
   className?: string;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    const io = observer();
+    if (!el) return;
+    if (!io) {
+      el.classList.add("is-in");
+      return;
+    }
+    io.observe(el);
+    return () => io.unobserve(el);
+  }, []);
+
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 18, filter: "blur(10px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      viewport={{ once: true, margin: "-18% 0px -18% 0px" }}
-      transition={{
-        duration: 0.85,
-        ease: [0.22, 1, 0.36, 1],
-        delay,
-      }}
+    <div
+      ref={ref}
+      className={`reveal ${className}`}
+      style={delay ? ({ "--reveal-delay": `${delay}s` } as CSSProperties) : undefined}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

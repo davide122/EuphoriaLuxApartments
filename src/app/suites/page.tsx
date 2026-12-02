@@ -57,7 +57,7 @@ export default function SuitesPage() {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdSuitesIndex()) }}
         />
-        <SuitesSection />
+        <SuitesSection asPage />
       </main>
       <FooterSection />
     </div>

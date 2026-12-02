@@ -10,6 +10,7 @@ export function CarouselControls({ railId, label, count, className = "" }: {
   railId: string; label: string; count: number; className?: string;
 }) {
   const [position, setPosition] = useState<Position>({ overflow: true, first: 1, last: 1, previous: false, next: count > 1 });
+  useRailNudge(railId);
 
   useEffect(() => {
     const rail = document.getElementById(railId);
@@ -71,4 +72,22 @@ function scrollCarousel(railId: string, count: number, direction: "previous" | "
     ? stops.find(stop => stop > rail.scrollLeft + 2) ?? max
     : stops.findLast(stop => stop < rail.scrollLeft - 2) ?? 0;
   rail.scrollTo({ left, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+}
+
+/** Fa "accennare" lo scorrimento laterale una sola volta, quando il carosello entra in vista. */
+export function useRailNudge(railId: string) {
+  useEffect(() => {
+    const rail = document.getElementById(railId);
+    if (!rail || typeof IntersectionObserver === "undefined") return;
+    let timer = 0;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      if (rail.scrollWidth <= rail.clientWidth + 2 || rail.scrollLeft > 2) return;
+      rail.dataset.nudge = "true";
+      timer = window.setTimeout(() => { delete rail.dataset.nudge; }, 2200);
+    }, { threshold: 0.55 });
+    observer.observe(rail);
+    return () => { observer.disconnect(); window.clearTimeout(timer); };
+  }, [railId]);
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { CarouselControls } from "@/components/ui/carousel-controls";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Pause, Play, Sparkles } from "lucide-react";
@@ -7,53 +8,8 @@ import { useEffect, useRef, useState } from "react";
 import { Reveal } from "@/components/motion/reveal";
 import { NoirLink } from "@/components/ui/noir-link";
 import { trackEvent } from "@/lib/analytics";
+import { VIDEO_SCENES as SCENES } from "@/lib/videos";
 
-const SCENES = [
-  {
-    suite: "Passion",
-    chapter: "01",
-    kicker: "Il primo sguardo",
-    title: "Chi inviteresti qui?",
-    copy: "Una stanza raccolta, una luce che cambia tutto e la jacuzzi a pochi passi dal letto.",
-    video: "/videos/passion-invito.mp4",
-    poster: "/passion/WhatsApp Image 2026-08-16 at 21.29.22.jpeg",
-    href: "/suites/passion",
-    accent: "#ff6fbd",
-  },
-  {
-    suite: "Passion",
-    chapter: "02",
-    kicker: "Solo per voi",
-    title: "Un bacio è troppo poco.",
-    copy: "Petali, acqua calda e silenzio. Fuori può aspettare: dentro avete già tutto.",
-    video: "/videos/passion-bacio.mp4",
-    poster: "/passion/WhatsApp Image 2026-08-16 at 21.29.23.jpeg",
-    href: "/suites/passion",
-    accent: "#f4b8df",
-  },
-  {
-    suite: "Passion",
-    chapter: "03",
-    kicker: "La sorpresa",
-    title: "Le parole possono aspettare.",
-    copy: "Luci accese, atmosfera pronta. Voi dovete soltanto aprire la porta.",
-    video: "/videos/passion-sorpresa.mp4",
-    poster: "/passion/WhatsApp Image 2026-08-16 at 21.29.22 (1).jpeg",
-    href: "/suites/passion",
-    accent: "#ff4d9d",
-  },
-  {
-    suite: "Infinity",
-    chapter: "04",
-    kicker: "Più spazio, stesso incanto",
-    title: "Dove vorresti essere adesso?",
-    copy: "Settantasette metri quadrati tra living, cucina, zona notte e una SPA che resta soltanto vostra.",
-    video: "/videos/infinity-dove.mp4",
-    poster: "/infinity/WhatsApp Image 2026-08-16 at 21.29.23 (2).jpeg",
-    href: "/suites/infinity",
-    accent: "#a98cff",
-  },
-] as const;
 
 function VideoScene({
   index,
@@ -183,6 +139,7 @@ export function CinematicScrollSection() {
                 Passion o Infinity?
               </h2>
             </div>
+            <Link href="/video" className="shrink-0 pb-1 text-sm text-white/70 underline underline-offset-4">Tutti i video</Link>
 
           </div>
         </Reveal>
@@ -320,6 +277,7 @@ export function CinematicScrollSection() {
 
                   <div className="mt-8 flex items-center gap-4">
                     <NoirLink href={scene.href} variant="ghost" className="border-white/24 bg-white/[.04] text-white">Scopri {scene.suite}</NoirLink>
+                    <Link href={`/video/${scene.slug}`} className="text-sm text-white/70 underline-offset-4 transition hover:text-white hover:underline">Guarda il video</Link>
                   </div>
                 </div>
               </motion.article>

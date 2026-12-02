@@ -34,7 +34,7 @@ export function PremiumVoucherHero() {
         className="absolute inset-0"
       >
         <Image
-          src="/heroImage.png"
+          src="/euphoria-suite-spa-privata-porto-empedocle.jpg"
           alt=""
           fill
           priority

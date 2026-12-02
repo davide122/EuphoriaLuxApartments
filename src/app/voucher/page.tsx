@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { TopNav } from "@/components/nav/top-nav";
 import { FooterSection } from "@/components/sections/footer";
 import { noir, vouchers, type VoucherSlug } from "@/lib/noir";
+import { ids } from "@/lib/schema";
 import { NoirAnchor } from "@/components/ui/noir-anchor";
 import { VoucherForm } from "@/components/voucher/voucher-form";
 import { VoucherFaq } from "@/components/voucher/voucher-faq";
@@ -11,7 +12,7 @@ import { PremiumVoucherCards } from "@/components/voucher/premium-cards";
 import { PremiumVoucherCTA } from "@/components/voucher/premium-cta";
 
 export const metadata: Metadata = {
-  title: `Voucher Regalo Spa Privata · Euphoria Porto Empedocle`,
+  title: `Voucher regalo spa privata in Sicilia · Euphoria Porto Empedocle`,
   description:
     "Voucher regalo Euphoria: 3 ore, una notte o un pacchetto personalizzato. Jacuzzi privata, sauna interna, prosecco e zero pubblico. Da 90€, valido 12 mesi, dedica inclusa.",
   alternates: { canonical: "/voucher" },
@@ -63,13 +64,7 @@ export default async function VoucherPage() {
           price: v.price,
           availability: "https://schema.org/InStock",
           url: `${noir.siteUrl}/voucher`,
-          seller: {
-            "@type": "LodgingBusiness",
-            name: noir.name,
-            address: noir.address,
-            telephone: noir.contacts.phone,
-            url: noir.siteUrl,
-          },
+          seller: { "@id": ids.business },
         },
       })),
   };

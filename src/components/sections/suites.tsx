@@ -12,7 +12,7 @@ import { noir, suites } from "@/lib/noir";
 const suiteStories = {
   passion: {
     number: "01",
-    image: "/passion/WhatsApp Image 2026-08-16 at 21.29.22.jpeg",
+    image: "/passion/suite-passion-jacuzzi-sauna-porto-empedocle-1.jpg",
     promise: "Tutto vicino. Anche voi.",
     story:
       "Letto, jacuzzi e sauna vivono nello stesso ambiente. Passion è raccolta, calda, immediata: chiudete la porta e non serve più spostarsi.",
@@ -103,16 +103,18 @@ function SuiteScene({ suite }: { suite: (typeof suites)[number] }) {
   );
 }
 
-export function SuitesSection() {
+export function SuitesSection({ asPage = false }: { asPage?: boolean } = {}) {
+  const Heading = asPage ? "h1" : "h2";
   return (
     <section id="suites" data-ambient="noir" className="relative z-10 py-20 sm:py-28">
       <div className="noir-container">
         <Reveal>
           <div className="mx-auto max-w-3xl text-center">
             <div className="euphoria-kicker justify-center">Passion o Infinity</div>
-            <h2 className="noir-h1 mt-6 text-4xl leading-[0.95] text-noir-mist sm:text-6xl md:text-7xl">
+            <Heading className="noir-h1 mt-6 text-4xl leading-[0.95] text-noir-mist sm:text-6xl md:text-7xl">
+              {asPage ? <span className="mb-4 block font-sans text-xs font-medium uppercase tracking-[0.28em] text-[#f4b8df] sm:text-sm">Suite con jacuzzi e sauna private a Porto Empedocle</span> : null}
               Due modi diversi di stare insieme.
-            </h2>
+            </Heading>
             <p className="mx-auto mt-6 max-w-xl text-base leading-7 text-noir-muted">
               Non scegliete i servizi: quelli ci sono in entrambe. Scegliete come volete sentirvi.
             </p>

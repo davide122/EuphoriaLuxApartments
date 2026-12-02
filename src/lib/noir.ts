@@ -9,12 +9,6 @@ export const noir = {
   startingFrom: 150,
   welcomeIncluded: "Aperitivo di benvenuto con tagliere di salumi e una bottiglia di prosecco",
   smartAccess: "Check-in e check-out con tastierino",
-  booking: {
-    passion:
-      "https://www.booking.com/hotel/it/suite-romantica-con-jacuzzi-e-sauna.it.html",
-    infinity:
-      "https://www.booking.com/hotel/it/infinity-suite-jacuzzi-sauna.it.html",
-  },
   contacts: {
     whatsapp: "https://wa.me/393792810506",
     instagram: "https://instagram.com/",
@@ -224,8 +218,8 @@ export const suites = [
     mood: "Raccolta, calda, vicina",
     tagline:
       "Un solo ambiente, tutto vicino: il letto, la jacuzzi, la sauna e voi.",
-    cover: "/passion/WhatsApp Image 2026-08-16 at 21.29.22.jpeg",
-    preview: "/passion/WhatsApp Image 2026-08-16 at 21.29.22 (1).jpeg",
+    cover: "/passion/suite-passion-jacuzzi-sauna-porto-empedocle-1.jpg",
+    preview: "/passion/suite-passion-jacuzzi-sauna-porto-empedocle-2.jpg",
     highlights: [
       "Jacuzzi privata con LED",
       "Sauna interna",
@@ -241,8 +235,8 @@ export const suites = [
     mood: "Ampia, libera, scenografica",
     tagline:
       "Più spazio per la notte: zona letto, living, cucina e una luce che trasforma tutto.",
-    cover: "/infinity/WhatsApp Image 2026-08-16 at 21.29.16 (1).jpeg",
-    preview: "/infinity/WhatsApp Image 2026-08-16 at 21.29.16.jpeg",
+    cover: "/infinity/suite-infinity-jacuzzi-sauna-porto-empedocle-3.jpg",
+    preview: "/infinity/suite-infinity-jacuzzi-sauna-porto-empedocle-2.jpg",
     highlights: [
       "Jacuzzi privata",
       "Sauna interna",
@@ -254,12 +248,12 @@ export const suites = [
 ] as const;
 
 export const galleryFrames = [
-  { label: "Passion — letto e jacuzzi", tone: "spa", src: "/passion/WhatsApp Image 2026-08-16 at 21.29.22.jpeg" },
-  { label: "Passion — jacuzzi privata", tone: "spa", src: "/passion/WhatsApp Image 2026-08-16 at 21.29.22 (1).jpeg" },
-  { label: "Passion — preparazione romantica", tone: "night", src: "/passion/WhatsApp Image 2026-08-16 at 21.29.23.jpeg" },
-  { label: "Infinity — sauna privata", tone: "night", src: "/infinity/WhatsApp Image 2026-08-16 at 21.29.15.jpeg" },
-  { label: "Infinity — living", tone: "noir", src: "/infinity/WhatsApp Image 2026-08-16 at 21.29.16.jpeg" },
-  { label: "Infinity — jacuzzi", tone: "spa", src: "/infinity/WhatsApp Image 2026-08-16 at 21.29.16 (2).jpeg" },
-  { label: "Infinity — zona notte", tone: "night", src: "/infinity/WhatsApp Image 2026-08-16 at 21.29.16 (1).jpeg" },
-  { label: "Infinity — living e cucina", tone: "noir", src: "/infinity/WhatsApp Image 2026-08-16 at 21.29.16 (4).jpeg" },
+  { label: "Passion — letto e jacuzzi", tone: "spa", src: "/passion/suite-passion-jacuzzi-sauna-porto-empedocle-1.jpg" },
+  { label: "Passion — jacuzzi privata", tone: "spa", src: "/passion/suite-passion-jacuzzi-sauna-porto-empedocle-2.jpg" },
+  { label: "Passion — preparazione romantica", tone: "night", src: "/passion/suite-passion-jacuzzi-sauna-porto-empedocle-3.jpg" },
+  { label: "Infinity — sauna privata", tone: "night", src: "/infinity/suite-infinity-jacuzzi-sauna-porto-empedocle-1.jpg" },
+  { label: "Infinity — living", tone: "noir", src: "/infinity/suite-infinity-jacuzzi-sauna-porto-empedocle-2.jpg" },
+  { label: "Infinity — jacuzzi", tone: "spa", src: "/infinity/suite-infinity-jacuzzi-sauna-porto-empedocle-4.jpg" },
+  { label: "Infinity — zona notte", tone: "night", src: "/infinity/suite-infinity-jacuzzi-sauna-porto-empedocle-3.jpg" },
+  { label: "Infinity — living e cucina", tone: "noir", src: "/infinity/suite-infinity-jacuzzi-sauna-porto-empedocle-5.jpg" },
 ] as const;

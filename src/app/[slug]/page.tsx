@@ -14,6 +14,7 @@ import { Breadcrumbs, breadcrumbJsonLd } from "@/components/ui/breadcrumbs";
 import { noir } from "@/lib/noir";
 import { BLOG_POSTS_BY_SLUG, SEO_LANDINGS, SEO_LANDINGS_BY_SLUG } from "@/lib/seo-content";
 import { openGraphImage, socialImageForSource } from "@/lib/social";
+import { brandTitle, faqNode, graph, jsonLdScript, webPageNode } from "@/lib/schema";
 
 export const dynamicParams = false;
 
@@ -54,7 +55,7 @@ export async function generateMetadata({
   ).slice(0, 16);
 
   return {
-    title: landing.metaTitle,
+    title: brandTitle(landing.metaTitle),
     description: landing.metaDescription,
     keywords,
     alternates: { canonical: `/${landing.slug}` },
@@ -76,68 +77,12 @@ export async function generateMetadata({
   };
 }
 
-function jsonLdOrganization() {
-  const logoUrl = `${noir.siteUrl}/android-chrome-512x512.png`;
-
-  return {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": `${noir.siteUrl}#org`,
-    name: `${noir.name} Luxury Suite`,
-    url: noir.siteUrl,
-    logo: { "@type": "ImageObject", url: logoUrl },
-    email: noir.contacts.email,
-    telephone: noir.contacts.phone,
-  };
-}
-
-function jsonLdForLanding(args: { landingUrl: string; imageUrl: string }) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "LodgingBusiness",
-    "@id": `${args.landingUrl}#business`,
-    name: `${noir.name} Luxury Suite`,
-    url: args.landingUrl,
-    image: [args.imageUrl],
-    priceRange: `€${noir.startingFrom}+`,
-    telephone: noir.contacts.phone,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: noir.location,
-      addressRegion: "Sicilia",
-      addressCountry: "IT",
-    },
-    makesOffer: {
-      "@type": "Offer",
-      priceCurrency: "EUR",
-      price: noir.startingFrom,
-      url: args.landingUrl,
-      availability: "https://schema.org/InStock",
-    },
-    isPartOf: { "@id": `${noir.siteUrl}#org` },
-  };
-}
-
-function jsonLdFaqPage(args: { pageUrl: string; faqs: Array<{ q: string; a: string }> }) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "@id": `${args.pageUrl}#faq`,
-    mainEntity: args.faqs.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  };
-}
-
 export default async function SeoLandingPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const landing = SEO_LANDINGS_BY_SLUG[slug];
   if (!landing) notFound();
 
   const pageUrl = `${noir.siteUrl}/${landing.slug}`;
-  const imageUrl = `${noir.siteUrl}${landing.hero.image.src}`;
   const crumbs = [
     { href: "/", label: "Home" },
     { href: `/${landing.slug}`, label: landing.title },
@@ -154,11 +99,13 @@ export default async function SeoLandingPage({ params }: { params: Promise<{ slu
 
   const occasion = OCCASIONS.find((item) => item.slug === slug);
   if (occasion) {
+    const occasionCrumbs = [{ href: "/", label: "Home" }, { href: "/#occasioni", label: "Occasioni" }, { href: `/${occasion.slug}`, label: occasion.label }];
     return <OccasionLanding occasion={occasion} whatsappHref={whatsappHref} schema={[
-      jsonLdOrganization(),
-      { "@context": "https://schema.org", "@type": "WebPage", "@id": `${pageUrl}#page`, url: pageUrl, name: landing.title, description: landing.metaDescription, primaryImageOfPage: imageUrl, about: { "@id": `${noir.siteUrl}#business` } },
-      jsonLdFaqPage({ pageUrl, faqs: landing.faqs }),
-      breadcrumbJsonLd({ baseUrl: noir.siteUrl, items: [{ href: "/", label: "Home" }, { href: "/#occasioni", label: "Occasioni" }, { href: `/${occasion.slug}`, label: occasion.label }] }),
+      graph(
+        webPageNode({ path: `/${landing.slug}`, name: landing.title, description: landing.metaDescription, image: landing.hero.image.src, dateModified: landing.dateModifiedISO, breadcrumbId: `${pageUrl}#breadcrumb` }),
+        faqNode(`/${landing.slug}`, landing.faqs),
+        { ...breadcrumbJsonLd({ baseUrl: noir.siteUrl, items: occasionCrumbs }), "@context": undefined, "@id": `${pageUrl}#breadcrumb` },
+      ),
     ]} />;
   }
 
@@ -169,12 +116,13 @@ export default async function SeoLandingPage({ params }: { params: Promise<{ slu
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify([
-              jsonLdOrganization(),
-              jsonLdForLanding({ landingUrl: pageUrl, imageUrl }),
-              jsonLdFaqPage({ pageUrl, faqs: landing.faqs }),
-              breadcrumbJsonLd({ baseUrl: noir.siteUrl, items: crumbs }),
-            ]),
+            __html: jsonLdScript(
+              graph(
+                webPageNode({ path: `/${landing.slug}`, name: landing.title, description: landing.metaDescription, image: landing.hero.image.src, dateModified: landing.dateModifiedISO, breadcrumbId: `${pageUrl}#breadcrumb` }),
+                faqNode(`/${landing.slug}`, landing.faqs),
+                { ...breadcrumbJsonLd({ baseUrl: noir.siteUrl, items: crumbs }), "@context": undefined, "@id": `${pageUrl}#breadcrumb` },
+              )
+            ).__html,
           }}
         />
 

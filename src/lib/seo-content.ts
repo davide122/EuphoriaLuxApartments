@@ -1,6 +1,7 @@
 import { noir } from "@/lib/noir";
 import { OCCASIONS } from "@/lib/occasions";
 import { LANDING_COVERS } from "@/lib/landing-covers";
+import { CITY_LANDINGS, SEASONAL_LANDINGS } from "@/lib/local-landings";
 
 export type SeoLanding = {
   slug: string;
@@ -564,6 +565,8 @@ export const SEO_LANDINGS = ([
       { q: "Check-in / check-out?", a: noir.smartAccess },
     ],
   },
+  ...CITY_LANDINGS,
+  ...SEASONAL_LANDINGS,
 ] satisfies SeoLanding[]).map((landing) => ({
   ...landing,
   hero: { ...landing.hero, image: LANDING_COVERS[landing.slug] ?? landing.hero.image },

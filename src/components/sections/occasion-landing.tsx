@@ -21,8 +21,8 @@ export function OccasionLanding({ occasion, whatsappHref, schema }: { occasion: 
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,3,9,.3),rgba(6,3,9,.35)_20%,rgba(6,3,9,.9)_70%,#060309)]" />
           <div className="noir-container relative py-10 sm:py-16">
             <Breadcrumbs items={[{ href: "/", label: "Home" }, { href: "/#occasioni", label: "Occasioni" }, { href: `/${occasion.slug}`, label: occasion.label }]} />
-            <div className="euphoria-kicker mt-12">{occasion.hero.eyebrow}</div>
-            <h1 className="mt-6 whitespace-pre-line font-display text-5xl leading-[0.96] sm:text-7xl lg:text-[6.5rem]">{occasion.line}</h1>
+            <h1 className="euphoria-kicker mt-12">{occasion.title}</h1>
+            <p className="mt-6 whitespace-pre-line font-display text-5xl leading-[0.96] sm:text-7xl lg:text-[6.5rem]">{occasion.line}</p>
             <p className="mt-7 max-w-2xl text-base leading-7 text-white/85 sm:text-lg">{occasion.hero.sub}</p>
             <NoirAnchor href={whatsappHref} target="_blank" rel="noreferrer" variant="primary" className="mt-8">Raccontaci la tua idea <ArrowUpRight size={18} aria-hidden="true" /></NoirAnchor>
           </div>
@@ -32,7 +32,7 @@ export function OccasionLanding({ occasion, whatsappHref, schema }: { occasion: 
             <aside>
               <div className="lg:sticky lg:top-28">
                 <div className="euphoria-kicker">Il vostro momento, in pratica</div>
-                <h2 className="mt-5 font-display text-3xl leading-tight">{occasion.title}</h2>
+                <h2 className="mt-5 font-display text-3xl leading-tight">{occasion.hero.eyebrow}</h2>
                 <nav aria-label="In questa pagina" className="mt-7 grid">
                   {occasion.blocks.map((block, i) => <a key={block.title} href={`#dettaglio-${i + 1}`} className="flex min-h-12 items-center gap-3 border-b border-white/10 py-3 text-sm leading-6 text-noir-muted hover:text-white"><span className="text-noir-champagne">0{i + 1}</span>{block.title}</a>)}
                 </nav>

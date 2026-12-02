@@ -422,3 +422,40 @@ html { scroll-padding-top: 88px; }
 @media (min-width: 640px) { .carousel-rail { scroll-padding-inline: 32px; } }
 @media (min-width: 1024px) { .carousel-rail { scroll-padding-inline: 48px; } }
 @media (prefers-reduced-motion: reduce) { .carousel-arrow { transition: none; } }
+
+/* Indicatore "scorri" nell'hero: molti utenti non capivano che la pagina continua */
+@keyframes euphoria-scroll-dot {
+  0% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(12px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+
+/* Piccolo "nudge" dei caroselli orizzontali la prima volta che entrano in vista:
+   suggerisce che si può scorrere di lato. */
+@keyframes euphoria-rail-nudge {
+  0%, 100% { transform: translateX(0); }
+  35% { transform: translateX(-28px); }
+  60% { transform: translateX(-28px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .carousel-rail[data-nudge="true"] > :first-child,
+  .carousel-rail[data-nudge="true"] > :nth-child(2) {
+    animation: euphoria-rail-nudge 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.3s 1;
+  }
+}
+
+/* Reveal: nascosto SOLO se il JS è attivo (classe messa in <head>), mai nell'HTML puro */
+.js-reveal .reveal:not(.is-in) {
+  opacity: 0;
+  transform: translateY(18px);
+  filter: blur(10px);
+}
+.js-reveal .reveal {
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
+    filter 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s);
+}
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal .reveal:not(.is-in) { opacity: 1; transform: none; filter: none; }
+}

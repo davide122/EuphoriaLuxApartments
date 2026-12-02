@@ -1,1 +1,25 @@
-{"name":"Euphoria Luxury Suite","short_name":"Euphoria","start_url":"/","display":"standalone","background_color":"#05060a","theme_color":"#05060a","icons":[{"src":"/android-chrome-192x192.png","sizes":"192x192","type":"image/png"},{"src":"/android-chrome-512x512.png","sizes":"512x512","type":"image/png"}]}
+{
+  "id": "/",
+  "name": "Euphoria Luxury Suite · SPA privata a Porto Empedocle",
+  "short_name": "Euphoria",
+  "description": "Suite con jacuzzi e sauna private a Porto Empedocle, vicino Agrigento. Prenotazione diretta.",
+  "lang": "it-IT",
+  "dir": "ltr",
+  "start_url": "/?utm_source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#05060a",
+  "theme_color": "#060309",
+  "categories": ["travel", "lifestyle", "health"],
+  "icons": [
+    { "src": "/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Prenota", "url": "/prenota", "icons": [{ "src": "/android-chrome-192x192.png", "sizes": "192x192" }] },
+    { "name": "Le Suite", "url": "/suites", "icons": [{ "src": "/android-chrome-192x192.png", "sizes": "192x192" }] },
+    { "name": "Voucher regalo", "url": "/voucher", "icons": [{ "src": "/android-chrome-192x192.png", "sizes": "192x192" }] }
+  ]
+}

@@ -12,6 +12,7 @@ import { Breadcrumbs, breadcrumbJsonLd } from "@/components/ui/breadcrumbs";
 import { noir } from "@/lib/noir";
 import { BLOG_POSTS, BLOG_POSTS_BY_SLUG, SEO_LANDINGS_BY_SLUG } from "@/lib/seo-content";
 import { openGraphImage, socialImageForSource } from "@/lib/social";
+import { BRAND_NAME, brandTitle, ids } from "@/lib/schema";
 
 export const dynamicParams = false;
 
@@ -47,7 +48,7 @@ export async function generateMetadata({
   ).slice(0, 14);
 
   return {
-    title: post.metaTitle,
+    title: brandTitle(post.metaTitle),
     description: post.metaDescription,
     keywords,
     alternates: { canonical: `/blog/${post.slug}` },
@@ -78,12 +79,12 @@ function jsonLdForArticle(args: {
   dateModifiedISO?: string;
   keywords?: string[];
 }) {
-  const orgName = `${noir.name} Luxury Suite`;
-  const logoUrl = `${noir.siteUrl}/android-chrome-512x512.png`;
+  const orgName = BRAND_NAME;
 
   return {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
+    "@id": `${args.url}#article`,
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": args.url,
@@ -95,8 +96,10 @@ function jsonLdForArticle(args: {
     datePublished: args.datePublishedISO,
     dateModified: args.dateModifiedISO ?? args.datePublishedISO,
     keywords: args.keywords?.join(", "),
-    author: { "@type": "Organization", name: orgName, url: noir.siteUrl, logo: { "@type": "ImageObject", url: logoUrl } },
-    publisher: { "@type": "Organization", name: orgName, url: noir.siteUrl, logo: { "@type": "ImageObject", url: logoUrl } },
+    author: { "@type": "Organization", "@id": ids.org, name: orgName, url: noir.siteUrl },
+    publisher: { "@id": ids.org },
+    about: { "@id": ids.business },
+    isPartOf: { "@id": ids.website },
   };
 }
 
