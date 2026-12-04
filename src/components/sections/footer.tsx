@@ -216,6 +216,17 @@ export function FooterSection() {
           <div className="mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-noir-mist/45 sm:flex-row sm:items-center sm:justify-between">
             <div>© {new Date().getFullYear()} {noir.name}. Tutti i diritti riservati.</div>
             <div className="tracking-[0.22em] uppercase">Entrate. Chiudete. Restate.</div>
+            <div>
+              Sito realizzato da{" "}
+              <a
+                href="https://davidemarchica.it/servizi/siti-web-agrigento/"
+                target="_blank"
+                rel="noopener"
+                className="text-noir-mist/70 underline-offset-4 transition hover:text-noir-mist hover:underline"
+              >
+                Davide Marchica
+              </a>
+            </div>
           </div>
         </div>
       </div>
