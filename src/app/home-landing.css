@@ -1,0 +1,494 @@
+@font-face {
+  font-family: Euphoria Cormorant;
+  src: url("/hero/cormorant.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Euphoria Cormorant;
+  src: url("/hero/cormorant-italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+
+.home-landing {
+  --font-euphoria: "Euphoria Cormorant", Georgia, serif;
+  --font-noir-display: var(--font-euphoria);
+  --font-noir-ui: Arial, sans-serif;
+  --euphoria-night: #080413;
+  --euphoria-panel: #1b1124;
+  --euphoria-lilac: #e5c4ff;
+  --euphoria-glass: #21112a30;
+  --euphoria-line: #ffffff30;
+  --noir-midnight: var(--euphoria-night);
+  --noir-ink: #100916;
+  --noir-graphite: var(--euphoria-panel);
+  --noir-mist: #fff;
+  --noir-muted: #e0d1e5;
+  --noir-champagne: var(--euphoria-lilac);
+  --noir-fuchsia: #ffbce3;
+  --ambient-a: 139 92 246;
+  --ambient-c: 196 63 154;
+  background: var(--euphoria-night);
+  color: var(--noir-mist);
+  font-family: var(--font-noir-ui);
+}
+
+.home-landing > main {
+  background-image:
+    radial-gradient(ellipse at 50% 25%, #241036 0%, transparent 62%),
+    radial-gradient(ellipse at 50% 75%, #21112e 0%, transparent 65%),
+    radial-gradient(circle at 21px 31px, #ffdbf240 0 1px, transparent 1.4px),
+    radial-gradient(circle at 61px 79px, #e5c4ff38 0 0.65px, transparent 1.15px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    139px 107px,
+    211px 167px;
+}
+
+.home-landing > main > :is(section:not(#hero), footer) {
+  isolation: isolate;
+}
+
+.home-landing > main > section:not(#hero)::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ffbce34d, transparent);
+  pointer-events: none;
+}
+
+.home-landing > main > #occasioni {
+  background: linear-gradient(
+    180deg,
+    #080413 0%,
+    #140921 60%,
+    transparent 100%
+  );
+}
+
+.home-landing > main > #prenota {
+  background:
+    linear-gradient(
+      180deg,
+      var(--euphoria-night),
+      #08041378 27%,
+      #08041340 52%,
+      var(--euphoria-night) 99%
+    ),
+    url("/hero/tramonto.jpg") center 58% / cover no-repeat;
+}
+
+.home-landing > main > :is([data-home-reviews], #voucher, #imagine) {
+  background: linear-gradient(180deg, #08041330, #1b1124bc 52%, #08041330);
+}
+
+.home-landing :is(.noir-h1, .noir-display) {
+  font-family: var(--font-euphoria);
+}
+
+.home-landing section:not(#hero) h2 {
+  font-family: var(--font-euphoria);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.home-landing
+  section:not(#hero)
+  :is(.section-heading h2, [data-home-reviews] h2) {
+  font-size: clamp(2.8rem, 5.2vw, 5.75rem);
+  line-height: 0.96;
+}
+
+.home-landing :is(.occasion-script, #reels h2 span, #imagine h2 span) {
+  color: inherit;
+  font-style: italic;
+}
+
+.home-landing .euphoria-kicker {
+  color: #fff1fb;
+  font-size: clamp(9px, 1vw, 12px);
+  font-weight: 400;
+  letter-spacing: 0.34em;
+  line-height: 1.5;
+}
+
+.home-landing .euphoria-kicker::before,
+.home-landing :is(.occasion-heading, #suites) .euphoria-kicker::after {
+  content: "";
+  flex: 0 0 clamp(16px, 3vw, 48px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ffeddfaf);
+}
+
+.home-landing :is(.occasion-heading, #suites) .euphoria-kicker::after {
+  transform: rotate(180deg);
+}
+
+.home-landing
+  :is(
+    .occasion-card,
+    .noir-panel,
+    #review-cards article,
+    #package-cards article,
+    #imagine form
+  ) {
+  border-radius: 24px;
+  border-color: var(--euphoria-line);
+  background: var(--euphoria-panel);
+  box-shadow: 0 18px 58px #05020c54;
+}
+
+.home-landing
+  :is(
+    .occasion-card[data-active="true"],
+    #package-cards article:has(.noir-button-primary)
+  ) {
+  border-color: #e5c4ff88;
+}
+
+.home-landing :is(.noir-button, .carousel-arrow) {
+  border: 1px solid #ffffff99;
+  border-radius: 40px;
+  background: var(--euphoria-glass);
+  color: white;
+  box-shadow: none;
+  font-weight: 400;
+}
+
+.home-landing :is(.noir-button, .carousel-arrow:not(:disabled)):hover {
+  border-color: transparent;
+  background: #ffedef;
+  box-shadow: none;
+  color: #270e23;
+}
+
+.home-landing :is(.noir-button-primary, #imagine button[type="submit"]) {
+  border-color: transparent;
+  border-radius: 40px;
+  background: var(--euphoria-lilac);
+  box-shadow: none;
+  color: #200d2b;
+  font-weight: 600;
+}
+
+.home-landing #imagine textarea {
+  border-color: var(--euphoria-line);
+  background: #30243c;
+}
+
+.home-landing #imagine textarea:focus {
+  border-color: var(--euphoria-lilac);
+}
+
+.home-landing :is(a, button, summary):focus-visible {
+  outline-color: white;
+}
+
+.home-landing .home-nav {
+  border-bottom: 1px solid var(--euphoria-line);
+  background: #100916e8;
+  backdrop-filter: blur(14px);
+}
+
+.home-nav nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  min-height: 72px;
+}
+
+.home-nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 32px);
+  font-size: 15px;
+}
+
+.home-nav-links a:hover {
+  color: var(--euphoria-lilac);
+}
+
+.home-nav .home-monogram {
+  position: relative;
+  font: italic 46px/1 var(--font-euphoria);
+}
+
+.home-monogram sup {
+  position: absolute;
+  top: 5px;
+  right: -9px;
+  font:
+    14px Arial,
+    sans-serif;
+}
+
+.home-nav-book {
+  justify-self: end;
+}
+
+@media (max-width: 700px) {
+  .home-landing :is(.home-nav-links, .home-nav-book) {
+    font-size: 14px;
+  }
+
+  .home-nav .home-monogram {
+    font-size: 38px;
+  }
+
+  .home-landing .section-heading h2 {
+    text-wrap: pretty;
+  }
+}
+
+.home-landing .occasions-portal {
+  --portal-progress: 0.42;
+  --portal-diameter: min(81vw, 57svh, 36rem);
+  --portal-scale: calc(0.95 + var(--portal-progress) * 0.12);
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: max(34rem, 76svh);
+  overflow: clip;
+  isolation: isolate;
+}
+
+.occasions-portal-atmosphere {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      #080413 0%,
+      #080413a8 16%,
+      #180a2540 48%,
+      #08041332 66%,
+      #140921 100%
+    ),
+    url("/hero/tramonto.jpg") center 54% / cover no-repeat;
+}
+
+.occasions-portal-aperture,
+.occasions-portal-reflection {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: var(--portal-diameter);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) scale(var(--portal-scale));
+}
+
+.occasions-portal-aperture {
+  border-radius: 50%;
+  border: 1px solid #ffc9ee;
+  background:
+    radial-gradient(
+      ellipse at center,
+      #11071acc 5%,
+      #17092548 66%,
+      #29104200 100%
+    ),
+    url("/hero/passion.jpg") 52% 54% / cover;
+  box-shadow:
+    0 0 30px #f58bc78c,
+    0 0 95px #b33aab66,
+    inset 0 0 36px #e385d06c;
+}
+
+.occasions-portal-reflection {
+  top: 72%;
+  background: repeating-linear-gradient(
+    175deg,
+    transparent 0 7px,
+    #ea80c63a 8px 9px,
+    transparent 10px 13px
+  );
+  mask-image: radial-gradient(ellipse 42% 14% at 50% 77%, black, transparent);
+  opacity: 0.8;
+}
+
+.occasions-portal-atmosphere canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.occasions-portal[data-webgl] canvas {
+  opacity: 1;
+}
+
+.occasions-portal[data-webgl] .occasions-portal-aperture {
+  border-color: transparent;
+  box-shadow:
+    0 0 90px #b33aab50,
+    inset 0 0 30px #e385d040;
+}
+
+.occasions-portal[data-webgl] .occasions-portal-reflection {
+  opacity: 0;
+}
+
+.home-landing .occasion-heading {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  text-align: center;
+  padding-block: 4.5rem 5.5rem;
+  text-shadow:
+    0 2px 18px #080413,
+    0 2px 48px #080413;
+}
+
+.home-landing .occasion-heading h2 {
+  margin-block: 1.15rem 1rem;
+  color: #fff4f6;
+  font-size: clamp(4.15rem, 8.6vw, 9.5rem);
+  line-height: 0.8;
+}
+
+.occasion-heading h2 em {
+  display: block;
+}
+
+.occasion-heading p {
+  margin-top: 0.8rem;
+  color: #fff4f6;
+  font-size: clamp(0.9rem, 1.4vw, 1.075rem);
+  line-height: 1.6;
+}
+
+.occasions-portal-next {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-top: 1.35rem;
+  border: 1px solid #ffdaed85;
+  border-radius: 50%;
+  background: #0804134d;
+  color: white;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.occasions-portal-next:hover {
+  background: #ffedef;
+  color: #270e23;
+}
+
+.home-landing #occasioni-scelta {
+  position: relative;
+}
+
+.home-landing .occasion-card {
+  border-radius: 12px;
+  background: linear-gradient(165deg, #241333, #100819 62%);
+  box-shadow: none;
+}
+
+.home-landing :is(#esperienza, #suites, #galleria, #prenota)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.home-landing #esperienza::before {
+  background:
+    linear-gradient(
+      180deg,
+      #100819 2%,
+      #10081970 35%,
+      #100819ea 74%,
+      #10081900
+    ),
+    url("/passion/suite-passion-jacuzzi-sauna-porto-empedocle-2.jpg") center
+      43% / cover;
+  opacity: 0.43;
+}
+
+.home-landing #suites::before {
+  background:
+    radial-gradient(ellipse at 6% 45%, #6d235946, transparent 52%),
+    radial-gradient(ellipse at 94% 48%, #482b9955, transparent 52%);
+}
+
+.home-landing #galleria::before {
+  background: radial-gradient(ellipse at 50% 80%, #4f275755, transparent 68%);
+}
+
+.home-landing #prenota::before {
+  background: radial-gradient(ellipse at 63% 73%, #dc4ea738, transparent 38%);
+}
+
+.home-landing #suites .suite-duel-scene {
+  border-radius: clamp(0.85rem, 2.2vw, 2rem);
+}
+
+.home-landing #suites .suite-duel-scene h3 {
+  font-style: italic;
+  letter-spacing: -0.055em;
+}
+
+.home-landing #galleria .carousel-rail img {
+  filter: saturate(0.91);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .home-landing :is(#esperienza, #suites, #galleria, #prenota)::before {
+      animation: landing-light-drift linear both;
+      animation-timeline: view();
+    }
+
+    .home-landing #suites .suite-duel-scene > img {
+      scale: 1.075;
+      animation: landing-frame-drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes landing-light-drift {
+  from {
+    background-position: center 26%;
+  }
+  to {
+    background-position: center 70%;
+  }
+}
+
+@keyframes landing-frame-drift {
+  from {
+    translate: 0 -3%;
+  }
+  to {
+    translate: 0 3%;
+  }
+}
+
+@media (max-width: 700px) {
+  .home-landing .occasions-portal {
+    --portal-diameter: min(87vw, 50svh);
+    min-height: max(29rem, 70svh);
+  }
+
+  .home-landing .occasion-heading h2 {
+    font-size: clamp(3.2rem, 11vw, 4.8rem);
+  }
+
+  .occasion-heading p {
+    margin-top: 0.25rem;
+  }
+}

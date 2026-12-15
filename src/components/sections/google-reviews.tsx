@@ -193,8 +193,9 @@ export function GoogleReviewsSection() {
   return (
     <section
       ref={sectionRef}
-      data-ambient="noir"
       className="relative z-10 overflow-hidden border-t border-white/5 bg-gradient-to-b from-zinc-950/50 via-zinc-950/70 to-zinc-950/50 py-16 sm:py-24"
+      data-home-reviews
+      data-ambient="noir"
       style={{ position: "relative" }}
     >
       <div className="absolute inset-0 pointer-events-none overflow-hidden">

@@ -2,7 +2,6 @@ import { TopNav } from "@/components/nav/top-nav";
 import { HeroSection } from "@/components/hero/hero-section";
 import { ExperienceSection } from "@/components/sections/experience";
 import { CinematicScrollSection } from "@/components/sections/cinematic-scroll";
-import { AmbientOrchestrator } from "@/components/ambient/ambient-orchestrator";
 import { SuitesSection } from "@/components/sections/suites";
 import { RomanticPackagesSection } from "@/components/sections/romantic-packages";
 import { GallerySection } from "@/components/sections/gallery";
@@ -18,6 +17,7 @@ import { GoogleReviewsSection } from "@/components/sections/google-reviews";
 // import { InstagramSection } from "@/components/sections/instagram"; // feed nascosto per ora — token non attivo
 import { OCCASIONS } from "@/lib/occasions";
 import type { Metadata } from "next";
+import "./home-landing.css";
 import { faqNode, graph, jsonLdScript, SITE_LAST_UPDATED, webPageNode } from "@/lib/schema";
 
 const homeFaqs = [
@@ -72,15 +72,14 @@ function jsonLdHome() {
 
 export default function Home() {
   return (
-    <div className="relative flex flex-1 flex-col">
-      <TopNav />
+    <div className="home-landing relative flex flex-1 flex-col">
       <main className="relative flex-1">
-        <AmbientOrchestrator />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={jsonLdScript(jsonLdHome())}
         />
         <HeroSection />
+        <TopNav sticky />
         <OccasionsSection moments={OCCASIONS.map(({ slug, label, line, detail, hero }) => ({ slug, label, line, detail, image: hero.image }))} />
         <ExperienceSection />
         <CinematicScrollSection />
@@ -96,7 +95,7 @@ export default function Home() {
         <FinalCtaSection />
         <FooterSection />
       </main>
-      <StickyCta />
+      <StickyCta hideUntilPast="hero" />
     </div>
   );
 }

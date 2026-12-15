@@ -9,10 +9,12 @@ export function StickyCta({
   href,
   label = "Verifica disponibilità",
   revealAfter = 620,
+  hideUntilPast,
 }: {
   href?: string;
   label?: string;
   revealAfter?: number;
+  hideUntilPast?: string;
 } = {}) {
   const [visible, setVisible] = useState(false);
   const [suppressed, setSuppressed] = useState(false);
@@ -23,13 +25,18 @@ export function StickyCta({
     )}`);
 
   useEffect(() => {
+    const section = hideUntilPast ? document.getElementById(hideUntilPast) : null;
     const onScroll = () => {
-      setVisible(window.scrollY > revealAfter);
+      setVisible(window.scrollY > revealAfter && (!section || section.getBoundingClientRect().bottom <= 0));
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [revealAfter]);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [hideUntilPast, revealAfter]);
 
   useEffect(() => {
     const imagine = document.querySelector("#imagine");

@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { OccasionsPortal } from "@/components/landing/occasions-portal";
 import { useRailNudge } from "@/components/ui/carousel-controls";
 
 type Moment = { slug: string; label: string; line: string; detail: string; image: { src: string; alt: string } };
@@ -52,17 +53,10 @@ export function OccasionsSection({ moments }: { moments: Moment[] }) {
   if (!moments.length) return null;
 
   return (
-    <section id="occasioni" data-ambient="night" className="occasion-section relative z-10 overflow-hidden py-20 sm:py-28" aria-labelledby="occasions-heading">
+    <section id="occasioni" data-ambient="night" className="occasion-section relative z-10 overflow-hidden pb-20 sm:pb-28" aria-labelledby="occasions-heading">
+      <OccasionsPortal />
       <div className="noir-container">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <div className="euphoria-kicker">Le vostre occasioni · Euphoria</div>
-            <h2 id="occasions-heading" className="noir-h1 mt-5 text-5xl leading-[0.95] sm:text-7xl lg:text-8xl">Che cosa volete<br /><span className="occasion-script">vivere?</span></h2>
-          </div>
-          <p className="max-w-xs text-base leading-7 text-noir-muted">Una ricorrenza, un’idea, una sorpresa.<br />Due suite. Il resto parla di voi.</p>
-        </div>
-
-        <div className="mb-5 mt-9 flex items-center justify-between gap-4 sm:mt-12">
+        <div id="occasioni-scelta" className="mb-5 mt-5 flex items-center justify-between gap-4 sm:mt-8">
           <div><p className="text-sm font-medium text-noir-mist">Scegliete il vostro momento</p><p id="occasion-hint" className="mt-1 text-xs leading-5 text-noir-muted"><span className="sm:hidden">Scorri verso sinistra o usa le frecce.</span><span className="hidden sm:inline">Usa le frecce o scorri in orizzontale.</span></p></div>
           <div className="flex shrink-0 gap-2">
             <button type="button" aria-label="Occasione precedente" aria-controls="occasion-cards" disabled={active === 0} onClick={() => goTo(active - 1)} className="carousel-arrow"><ArrowLeft size={20} aria-hidden="true" /></button>
@@ -102,7 +96,6 @@ export function OccasionsSection({ moments }: { moments: Moment[] }) {
                 <div className="relative aspect-[3/2] shrink-0 overflow-hidden">
                   <Image src={moment.image.src} alt={moment.image.alt} fill sizes="(max-width: 639px) 82vw, (max-width: 1023px) 60vw, 440px" className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.035]" />
                   <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-transparent" />
-                  <span className="absolute left-4 top-4 rounded-full border border-white/25 bg-black/50 px-3 py-1.5 text-[10px] tracking-[0.16em] text-white">{String(index + 1).padStart(2, "0")} / EUPHORIA</span>
                 </div>
                 <div className="flex flex-1 flex-col p-5 sm:p-7">
                   <span className="text-[10px] uppercase tracking-[0.18em] text-noir-champagne">{moment.label}</span>

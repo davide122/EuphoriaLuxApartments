@@ -136,7 +136,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${noirDisplay.variable} ${noirUI.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col overflow-x-hidden">
+      <body className="min-h-full flex flex-col overflow-x-clip">
         <script
           type="application/ld+json"
           id="euphoria-site-graph"

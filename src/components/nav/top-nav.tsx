@@ -3,7 +3,26 @@ import Link from "next/link";
 import { noir } from "@/lib/noir";
 import { NoirAnchor } from "@/components/ui/noir-anchor";
 
-export function TopNav() {
+export function TopNav({ sticky = false }: { sticky?: boolean } = {}) {
+  if (sticky) {
+    return (
+      <header className="home-nav sticky top-0 z-50">
+        <nav className="noir-container" aria-label="Navigazione Euphoria">
+          <div className="home-nav-links">
+            <a href="#suites">Le suite</a>
+            <a href="#esperienza" className="hidden lg:inline">Esperienza</a>
+            <a href="#pacchetti" className="hidden lg:inline">Pacchetti</a>
+            <a href="#dove-siamo" className="hidden lg:inline">Dove siamo</a>
+          </div>
+          <a className="home-monogram" href="#hero" aria-label="Euphoria Luxury Suites, torna all’inizio">
+            E<sup aria-hidden="true">✦</sup>
+          </a>
+          <Link className="noir-button home-nav-book" href="/prenota">Prenota</Link>
+        </nav>
+      </header>
+    );
+  }
+
   return (
     <header className="fixed left-0 right-0 top-0 z-50 border-b border-fuchsia-200/10 bg-[#08040d]/72 backdrop-blur-xl">
       <div className="noir-container">
